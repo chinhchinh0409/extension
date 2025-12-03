@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "AI Image Workflow",
+  "version": "3.1",
+  "description": "Crop, recognize, prompt, and generate AI images.",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["crop.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["interface.html", "icon.png", "cropper.min.js", "cropper.min.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
